@@ -1,0 +1,513 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #F2ECE1;
+  --color-paper-deep: #E6DDCC;
+  --color-cream: #FAF6EE;
+  --color-ink: #261C16;
+  --color-cocoa: #2E221B;
+  --color-maroon: #6D2628;
+  --color-maroon-deep: #521B1D;
+  --color-forest: #2C4B3B;
+  --color-forest-deep: #1F362A;
+  --color-terra: #BC5A37;
+  --color-ochre: #C8953D;
+
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --paper: #F2ECE1;
+  --paper-deep: #E6DDCC;
+  --cream: #FAF6EE;
+  --ink: #261C16;
+  --cocoa: #2E221B;
+  --maroon: #6D2628;
+  --forest: #2C4B3B;
+  --terra: #BC5A37;
+  --ochre: #C8953D;
+  --hairline: rgba(38, 28, 22, 0.2);
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper);
+  color: var(--ink);
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  min-width: 280px;
+}
+
+/* Subtle tactile paper grain — flat noise texture, zero gradients */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--maroon);
+  color: var(--cream);
+}
+
+:focus-visible {
+  outline: 2px dashed var(--maroon);
+  outline-offset: 4px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Solid hard offset shadows — print/bookplate style, never glow */
+.hard-shadow {
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.hard-shadow-sm {
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.hard-shadow-maroon {
+  box-shadow: 6px 6px 0 var(--maroon);
+}
+.hard-shadow-forest {
+  box-shadow: 6px 6px 0 var(--forest);
+}
+.hard-shadow-paper {
+  box-shadow: 6px 6px 0 var(--paper);
+}
+
+.hairline {
+  border-color: var(--hairline);
+}
+
+/* Solid pill buttons with solid hover sweep (ink -> maroon / forest).
+   Declared inside @layer components so Tailwind utilities such as
+   `hidden`, `w-full` or `px-*` can still override them reliably. */
+@layer components {
+  .btn-pill {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    overflow: hidden;
+    border-radius: 999px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .btn-pill > .btn-fill {
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: inherit;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-pill:hover > .btn-fill,
+  .btn-pill:focus-visible > .btn-fill {
+    transform: scaleX(1);
+  }
+
+  .btn-pill:active {
+    transform: translate(2px, 2px);
+  }
+
+  /* Primary: solid ink -> maroon sweep */
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+    border: 1.5px solid var(--ink);
+  }
+  .btn-primary > .btn-fill {
+    background: var(--maroon);
+  }
+  .btn-primary:hover {
+    border-color: var(--maroon);
+  }
+
+  /* Maroon -> forest */
+  .btn-maroon {
+    background: var(--maroon);
+    color: var(--cream);
+    border: 1.5px solid var(--maroon);
+  }
+  .btn-maroon > .btn-fill {
+    background: var(--forest);
+  }
+
+  /* Outline on paper: fills with ink on hover */
+  .btn-outline {
+    background: var(--cream);
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+  }
+  .btn-outline > .btn-fill {
+    background: var(--ink);
+  }
+  .btn-outline:hover,
+  .btn-outline:focus-visible {
+    color: var(--cream);
+  }
+
+  /* Outline on dark surfaces */
+  .btn-outline-light {
+    background: transparent;
+    color: var(--cream);
+    border: 1.5px solid var(--cream);
+  }
+  .btn-outline-light > .btn-fill {
+    background: var(--cream);
+  }
+  .btn-outline-light:hover,
+  .btn-outline-light:focus-visible {
+    color: var(--ink);
+  }
+}
+
+/* Word-by-word rising text from masks */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.06em 0.03em 0.16em;
+  margin: -0.06em -0.03em -0.16em;
+}
+
+.word-rise {
+  display: inline-block;
+  transform: translateY(125%) rotate(5deg);
+  transform-origin: left bottom;
+  transition: transform 950ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--d, 0ms);
+  will-change: transform;
+}
+
+.is-inview .word-rise {
+  transform: translateY(0) rotate(0deg);
+}
+
+/* Cards settling from tilt, captions arriving last */
+.settle-item {
+  opacity: 0;
+  transform: translateY(56px) rotate(calc(var(--start-rot, 0deg) * var(--rot-amp, 1)));
+  transition:
+    transform 1100ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 600ms ease-out;
+  transition-delay: var(--delay, 0ms);
+}
+
+.settle-item.is-inview {
+  opacity: 1;
+  transform: translateY(0) rotate(calc(var(--end-rot, 0deg) * var(--rot-amp, 1)));
+}
+
+/* Tilted plates need less rotation on narrower viewports so nothing
+   ever spills past the viewport edge or creates horizontal scroll */
+@media (max-width: 1023px) {
+  .settle-item {
+    --rot-amp: 0.3;
+  }
+}
+
+@keyframes captionArrive {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.caption-late {
+  opacity: 1;
+}
+
+.settle-item:not(.is-inview) .caption-late {
+  opacity: 0;
+}
+
+.settle-item.is-inview .caption-late {
+  animation: captionArrive 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--delay, 0ms) + 480ms);
+}
+
+/* Filter changes: gentle non-blank fade (starts at 0.14 opacity so never a blank flash) */
+@keyframes softFilterIn {
+  0% {
+    opacity: 0.22;
+    transform: translateY(14px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.filter-enter {
+  animation: softFilterIn 430ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 36ms);
+}
+
+/* Work page heading: letters assemble from pixel blocks at perspective */
+@keyframes pixelGlyph {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--wy, 0px)) translateZ(-120px) scale(0.08) rotate(-24deg);
+  }
+  22% {
+    opacity: 1;
+    transform: translateY(var(--wy, 0px)) translateZ(0px) scale(0.45) rotate(-12deg);
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(calc(var(--wy, 0px) * 0.18)) translateZ(20px) scale(1.1) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) translateZ(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes pixelChip {
+  0% {
+    opacity: 0;
+    transform: scale(0.1) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(0.95) rotate(12deg);
+  }
+  55% {
+    opacity: 0.85;
+    transform: scale(1.08) rotate(45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.05) rotate(90deg);
+  }
+}
+
+.pixel-stage {
+  perspective: 900px;
+}
+
+.pixel-letter {
+  position: relative;
+  display: inline-block;
+  animation: pixelGlyph 1150ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--pd, 0ms);
+  will-change: transform, opacity;
+}
+
+.pixel-letter::before {
+  content: "";
+  position: absolute;
+  left: 12%;
+  top: 16%;
+  width: 76%;
+  height: 68%;
+  background: var(--chip, var(--maroon));
+  z-index: -1;
+  animation: pixelChip 1050ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--pd, 0ms);
+}
+
+.pixel-static {
+  display: inline-block;
+}
+
+/* Rolling labels for social buttons */
+.roll-box {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  line-height: 1.25;
+}
+
+.roll-a,
+.roll-b {
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.roll-b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(115%);
+}
+
+.group:hover .roll-a,
+.group:focus-visible .roll-a,
+a:hover .roll-a,
+button:hover .roll-a {
+  transform: translateY(-115%);
+}
+
+.group:hover .roll-b,
+.group:focus-visible .roll-b,
+a:hover .roll-b,
+button:hover .roll-b {
+  transform: translateY(0);
+}
+
+/* Page entrance */
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageIn 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeSlideUp 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Marquee-free slow ticker (paused on reduced motion) */
+@keyframes gentleDrift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: gentleDrift 34s linear infinite;
+}
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbars on touch filter strips while keeping scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Custom caret blink in terminal */
+@keyframes caretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.terminal-caret {
+  animation: caretBlink 1s steps(1) infinite;
+}
+
+/* Form inputs — tactile underlined / boxed ledger style */
+.ledger-input {
+  width: 100%;
+  background: var(--cream);
+  border: 1.5px solid var(--ink);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  color: var(--ink);
+  font-size: 1rem;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.ledger-input:focus {
+  outline: none;
+  border-color: var(--forest);
+  box-shadow: 4px 4px 0 var(--forest);
+}
+.ledger-input::placeholder {
+  color: rgba(38, 28, 22, 0.42);
+}
+
+@media (max-width: 640px) {
+  .hard-shadow {
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, 
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+  .word-rise,
+  .settle-item,
+  .caption-late,
+  .fade-up,
+  .page-enter,
+  .pixel-letter {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .pixel-letter::before {
+    display: none !important;
+  }
+  .ticker-track {
+    animation: none !important;
+  }
+}
